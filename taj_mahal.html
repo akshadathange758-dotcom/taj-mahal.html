@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taj Mahal — Eternal Wonder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #faf6ef;
+      --warm-white: #f5efe4;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-pale: #f0dfa0;
+      --marble: #e8e0d5;
+      --deep: #1a1209;
+      --brown: #3d2b0e;
+      --mist: #b0bec5;
+      --ink: #2c1f0e;
+      --rose: #c27e7e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, #d4bfa0 0%, #e8dcc8 30%, #f5ede0 60%, var(--ivory) 100%);
+    }
+
+    /* Sky gradient layers */
+    .hero-sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #c8dff0 0%,
+        #daeaf8 18%,
+        #eef6fb 35%,
+        #f8f0e4 55%,
+        #e8d8c0 75%,
+        #d4bfa0 100%
+      );
+    }
+
+    .hero-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,220,150,0.25) 0%, transparent 70%);
+    }
+
+    /* Decorative arch frame */
+    .arch-frame {
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 520px; height: 420px;
+      border: 1.5px solid rgba(201,168,76,0.35);
+      border-bottom: none;
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      pointer-events: none;
+      animation: arch-fade 3s ease forwards;
+    }
+    .arch-frame::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px; right: 12px; bottom: 0;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-bottom: none;
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+    }
+    @keyframes arch-fade { from { opacity:0 } to { opacity:1 } }
+
+    /* Stars */
+    .stars {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 50%;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity:0.1; transform:scale(1) } to { opacity:0.7; transform:scale(1.5) } }
+
+    /* Silhouette */
+    .silhouette {
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 700px;
+      opacity: 0;
+      animation: rise 1.8s 0.4s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes rise {
+      from { opacity:0; transform: translateX(-50%) translateY(40px); }
+      to   { opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* Reflection pool */
+    .reflection {
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 700px;
+      opacity: 0;
+      filter: blur(3px) saturate(0.6);
+      transform-origin: bottom center;
+      transform: translateX(-50%) scaleY(-0.22);
+      opacity: 0.25;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%);
+      animation: refl-fade 2.5s 1s ease forwards;
+    }
+    @keyframes refl-fade { from{opacity:0} to{opacity:0.2} }
+
+    /* Hero text */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding-bottom: 38vh;
+      opacity: 0;
+      animation: fade-up 1.4s 0.8s ease forwards;
+    }
+    @keyframes fade-up {
+      from { opacity:0; transform:translateY(20px) }
+      to   { opacity:1; transform:translateY(0) }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      color: var(--deep);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 40px rgba(201,168,76,0.18);
+      position: relative;
+    }
+    .hero-title span {
+      display: block;
+      background: linear-gradient(135deg, #8b6914 0%, var(--gold) 40%, #e8c97a 60%, #c9a84c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--brown);
+      margin-top: 1.2rem;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.4rem 0;
+    }
+    .hero-divider-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .hero-divider-line:last-child {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+    .hero-divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%; transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fade-in 1s 2.5s ease forwards;
+    }
+    @keyframes fade-in { to { opacity: 0.7 } }
+    .scroll-arrow {
+      width: 20px; height: 30px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 10px;
+      position: relative;
+    }
+    .scroll-arrow::after {
+      content:'';
+      position: absolute;
+      top: 5px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 8px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: scroll-drop 1.5s ease-in-out infinite;
+    }
+    @keyframes scroll-drop {
+      0%   { opacity:1; transform:translateX(-50%) translateY(0) }
+      80%  { opacity:0; transform:translateX(-50%) translateY(12px) }
+      100% { opacity:0; transform:translateX(-50%) translateY(0) }
+    }
+
+    /* ── ORNAMENTAL DIVIDERS ── */
+    .ornament {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      color: var(--gold);
+      font-size: 1.5rem;
+      letter-spacing: 0.5em;
+      opacity: 0.6;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px; left: -16px;
+      right: 16px; bottom: 16px;
+      border: 1.5px solid rgba(201,168,76,0.4);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .about-image-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 2px;
+      filter: sepia(0.12) contrast(1.05);
+    }
+    .about-text p {
+      font-size: 1.15rem;
+      line-height: 1.95;
+      color: #3a2a15;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p:first-child::first-letter {
+      font-family: 'Cinzel', serif;
+      font-size: 3.5rem;
+      float: left;
+      line-height: 0.8;
+      margin: 0.1rem 0.12rem 0 0;
+      color: var(--gold);
+    }
+
+    /* ── QUOTE BAND ── */
+    .quote-band {
+      background: linear-gradient(135deg, #2c1f0e 0%, #1a1209 100%);
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-band::before {
+      content: '❝';
+      position: absolute;
+      top: -1rem; left: 4rem;
+      font-size: 18rem;
+      color: rgba(201,168,76,0.06);
+      font-family: 'Cinzel', serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .quote-text {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--gold-pale);
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+    .quote-attr {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 2rem;
+      opacity: 0.7;
+    }
+
+    /* ── TIME OF DAY ── */
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .time-card {
+      text-align: center;
+      padding: 2rem 1rem;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .time-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(201,168,76,0.15);
+    }
+    .time-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .time-card:hover::before { opacity: 1; }
+    .time-card.dawn::before   { background: linear-gradient(to bottom, rgba(255,200,160,0.12), transparent); }
+    .time-card.noon::before   { background: linear-gradient(to bottom, rgba(255,240,200,0.12), transparent); }
+    .time-card.dusk::before   { background: linear-gradient(to bottom, rgba(255,170,100,0.12), transparent); }
+    .time-card.night::before  { background: linear-gradient(to bottom, rgba(100,130,200,0.08), transparent); }
+
+    .time-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .time-period {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .time-color {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--deep);
+    }
+    .time-desc {
+      font-size: 0.92rem;
+      color: #6b5030;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* ── FACTS ── */
+    .facts-section {
+      background: var(--warm-white);
+      padding: 5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .facts-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.8rem;
+      background: white;
+      border-left: 2px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: box-shadow 0.3s;
+    }
+    .fact-item:hover { box-shadow: 0 4px 24px rgba(201,168,76,0.15); }
+    .fact-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+    .fact-body strong {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .fact-body p {
+      font-size: 1rem;
+      color: #5a4025;
+      line-height: 1.6;
+    }
+
+    /* ── SLIDER ── */
+    .slider-section {
+      padding: 5rem 2rem;
+    }
+    .slider-wrap {
+      position: relative;
+      margin-top: 3rem;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .slider-track {
+      display: flex;
+      animation: slide-anim 12s infinite;
+    }
+    .slider-track img {
+      min-width: 100%;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      filter: sepia(0.08);
+    }
+    @keyframes slide-anim {
+      0%,28%   { transform: translateX(0) }
+      33%,61%  { transform: translateX(-100%) }
+      66%,94%  { transform: translateX(-200%) }
+      99%,100% { transform: translateX(0) }
+    }
+    .slider-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,18,9,0.55) 0%, transparent 50%);
+    }
+    .slider-caption {
+      position: absolute;
+      bottom: 2rem; left: 2.5rem;
+      color: white;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ── SYMBOL ── */
+    .symbol-section {
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+    }
+    .symbol-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .heart-decor {
+      font-size: 4rem;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: pulse-heart 2s ease-in-out infinite;
+    }
+    @keyframes pulse-heart {
+      0%,100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .symbol-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      color: var(--deep);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .symbol-text {
+      font-size: 1.12rem;
+      line-height: 2;
+      color: #4a3318;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+    }
+    .footer-line {
+      width: 60px;
+      height: 1px;
+      background: rgba(201,168,76,0.4);
+      margin: 1rem auto;
+    }
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .time-grid { grid-template-columns: repeat(2, 1fr); }
+      .facts-grid { grid-template-columns: 1fr; }
+      .silhouette { width: 100%; }
+      .arch-frame { width: 320px; height: 260px; }
+      .slider-track img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-sky"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Arch frame -->
+  <div class="arch-frame"></div>
+
+  <!-- Taj Silhouette (SVG) -->
+  <svg class="silhouette" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+    <!-- Main plinth -->
+    <rect x="75" y="290" width="550" height="90" fill="#e8ddd0"/>
+    <rect x="60" y="300" width="580" height="15" fill="#d4c9b8"/>
+
+    <!-- Left minaret -->
+    <rect x="95" y="140" width="36" height="160" fill="#ddd6c8"/>
+    <ellipse cx="113" cy="138" rx="18" ry="10" fill="#cec6b5"/>
+    <polygon points="113,90 100,138 126,138" fill="#c9a84c"/>
+    <rect x="106" y="86" width="14" height="8" fill="#b89840"/>
+    <circle cx="113" cy="84" r="4" fill="#c9a84c"/>
+    <!-- Minarets detail rings -->
+    <rect x="95" y="175" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+    <rect x="95" y="210" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+    <rect x="95" y="250" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+
+    <!-- Right minaret -->
+    <rect x="569" y="140" width="36" height="160" fill="#ddd6c8"/>
+    <ellipse cx="587" cy="138" rx="18" ry="10" fill="#cec6b5"/>
+    <polygon points="587,90 574,138 600,138" fill="#c9a84c"/>
+    <rect x="580" y="86" width="14" height="8" fill="#b89840"/>
+    <circle cx="587" cy="84" r="4" fill="#c9a84c"/>
+    <rect x="569" y="175" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+    <rect x="569" y="210" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+    <rect x="569" y="250" width="36" height="4" fill="#c9bfb0" opacity="0.6"/>
+
+    <!-- Main base building -->
+    <rect x="150" y="225" width="400" height="75" fill="#e2d9cc"/>
+    <!-- Arch cutouts on base -->
+    <path d="M190,300 Q190,255 220,255 Q250,255 250,300 Z" fill="#c8bfb0"/>
+    <path d="M280,300 Q280,248 320,248 Q360,248 360,300 Z" fill="#c8bfb0"/>
+    <path d="M450,300 Q450,255 480,255 Q510,255 510,300 Z" fill="#c8bfb0"/>
+
+    <!-- Main dome building -->
+    <rect x="210" y="175" width="280" height="55" fill="#ddd5c6"/>
+    <!-- Arch on front -->
+    <path d="M280,230 Q280,185 350,185 Q420,185 420,230 Z" fill="#c4bbab"/>
+    <!-- Side domes -->
+    <ellipse cx="230" cy="175" rx="30" ry="18" fill="#d5cdc0"/>
+    <ellipse cx="470" cy="175" rx="30" ry="18" fill="#d5cdc0"/>
+    <polygon points="230,142 218,175 242,175" fill="#c2a050"/>
+    <polygon points="470,142 458,175 482,175" fill="#c2a050"/>
+    <circle cx="230" cy="140" r="4" fill="#c9a84c"/>
+    <circle cx="470" cy="140" r="4" fill="#c9a84c"/>
+
+    <!-- Main onion dome -->
+    <path d="M350,55 
+             C310,55 275,85 268,120 
+             C262,148 270,168 280,175 
+             L420,175 
+             C430,168 438,148 432,120 
+             C425,85 390,55 350,55 Z" fill="#e0d8cc"/>
+    <!-- Dome highlight -->
+    <path d="M350,60 C320,65 295,90 290,120 C286,142 292,160 300,170 L350,175 Z" fill="rgba(255,255,255,0.12)"/>
+    <!-- Dome neck -->
+    <rect x="338" y="50" width="24" height="14" rx="2" fill="#cfc7b8"/>
+    <!-- Finial -->
+    <polygon points="350,18 342,50 358,50" fill="#c9a84c"/>
+    <circle cx="350" cy="17" r="4" fill="#c9a84c"/>
+    <rect x="345" y="14" width="10" height="5" fill="#b89840"/>
+
+    <!-- Decorative inlay lines -->
+    <line x1="210" y1="215" x2="490" y2="215" stroke="#c9bfb0" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="268" x2="550" y2="268" stroke="#c9bfb0" stroke-width="1" opacity="0.4"/>
+
+    <!-- Reflecting pool -->
+    <rect x="200" y="360" width="300" height="20" rx="2" fill="rgba(180,210,230,0.45)"/>
+    <!-- Pool reflection shimmers -->
+    <line x1="220" y1="365" x2="480" y2="365" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+    <line x1="240" y1="370" x2="460" y2="370" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+
+    <!-- Cypress trees -->
+    <polygon points="153,290 148,232 158,232" fill="#7a9a6a" opacity="0.7"/>
+    <polygon points="155,250 150,215 160,215" fill="#6a8a5a" opacity="0.7"/>
+    <polygon points="547,290 542,232 552,232" fill="#7a9a6a" opacity="0.7"/>
+    <polygon points="549,250 544,215 554,215" fill="#6a8a5a" opacity="0.7"/>
+  </svg>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+    <p class="hero-eyebrow">Agra, India · 1632–1653</p>
+    <h1 class="hero-title">
+      <span>Taj</span>
+      <span>Mahal</span>
+    </h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-diamond"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-sub">A monument to eternal love</p>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>Discover</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section>
+  <div class="reveal">
+    <p class="section-label">The Story</p>
+    <h2 class="section-title">About the Taj Mahal</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-image-wrap reveal reveal-delay-1">
+      <!-- Inline SVG painting of Taj -->
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;border-radius:2px;">
+        <!-- Sky with warm hues -->
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8dff0"/>
+            <stop offset="50%" stop-color="#e8f0f8"/>
+            <stop offset="100%" stop-color="#f0e4d0"/>
+          </linearGradient>
+          <linearGradient id="marble-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0ece4"/>
+            <stop offset="100%" stop-color="#ddd5c6"/>
+          </linearGradient>
+          <filter id="soft-blur"><feGaussianBlur stdDeviation="0.5"/></filter>
+        </defs>
+        <rect width="400" height="300" fill="url(#sky)"/>
+        <!-- Ground -->
+        <rect x="0" y="240" width="400" height="60" fill="#c8b898"/>
+        <rect x="0" y="240" width="400" height="8" fill="#d4c0a0"/>
+        <!-- Path -->
+        <path d="M140,300 L180,240 L220,240 L260,300 Z" fill="#d4c8b0" opacity="0.6"/>
+        <line x1="200" y1="240" x2="200" y2="300" stroke="#c8bca8" stroke-width="1" opacity="0.5"/>
+        <!-- Trees -->
+        <polygon points="60,240 54,195 66,195" fill="#6a9060"/>
+        <polygon points="62,210 56,178 68,178" fill="#5a8050"/>
+        <polygon points="340,240 334,195 346,195" fill="#6a9060"/>
+        <polygon points="342,210 336,178 348,178" fill="#5a8050"/>
+        <polygon points="100,240 96,208 104,208" fill="#7a9a68"/>
+        <polygon points="300,240 296,208 304,208" fill="#7a9a68"/>
+        <!-- Pool -->
+        <rect x="150" y="232" width="100" height="10" rx="1" fill="rgba(180,210,235,0.6)"/>
+        <!-- Main building base -->
+        <rect x="80" y="205" width="240" height="40" fill="url(#marble-grad)"/>
+        <!-- Side minarets -->
+        <rect x="82" y="145" width="20" height="65" fill="#e8e0d2"/>
+        <ellipse cx="92" cy="143" rx="10" ry="6" fill="#dcd4c6"/>
+        <polygon points="92,118 85,143 99,143" fill="#c9a84c"/>
+        <circle cx="92" cy="116" r="3" fill="#b89840"/>
+        <rect x="298" y="145" width="20" height="65" fill="#e8e0d2"/>
+        <ellipse cx="308" cy="143" rx="10" ry="6" fill="#dcd4c6"/>
+        <polygon points="308,118 301,143 315,143" fill="#c9a84c"/>
+        <circle cx="308" cy="116" r="3" fill="#b89840"/>
+        <!-- Main structure -->
+        <rect x="115" y="165" width="170" height="45" fill="#ede8de"/>
+        <path d="M155,210 Q155,178 200,178 Q245,178 245,210 Z" fill="#c8c0b0"/>
+        <!-- Dome -->
+        <path d="M200,110 C175,110 155,128 152,150 C150,162 155,173 163,178 L237,178 C245,173 250,162 248,150 C245,128 225,110 200,110 Z" fill="url(#marble-grad)"/>
+        <path d="M200,113 C182,116 166,132 164,152 C162,163 166,172 172,177 L200,178 Z" fill="rgba(255,255,255,0.15)"/>
+        <rect x="193" y="106" width="14" height="8" rx="1" fill="#ddd5c8"/>
+        <polygon points="200,88 194,106 206,106" fill="#c9a84c"/>
+        <circle cx="200" cy="86" r="3" fill="#c9a84c"/>
+        <!-- Side domes -->
+        <ellipse cx="135" cy="165" rx="18" ry="10" fill="#ddd5c6"/>
+        <polygon points="135,146 128,165 142,165" fill="#c2a050"/>
+        <ellipse cx="265" cy="165" rx="18" ry="10" fill="#ddd5c6"/>
+        <polygon points="265,146 258,165 272,165" fill="#c2a050"/>
+        <!-- Reflection in pool -->
+        <path d="M200,232 C185,238 170,240 162,242 L238,242 C230,240 215,238 200,232 Z" fill="rgba(180,200,220,0.3)"/>
+        <!-- Stars/clouds -->
+        <circle cx="60" cy="30" r="2" fill="rgba(255,220,150,0.6)"/>
+        <circle cx="340" cy="20" r="1.5" fill="rgba(255,220,150,0.5)"/>
+        <circle cx="280" cy="45" r="1" fill="rgba(255,220,150,0.4)"/>
+      </svg>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <p>The Taj Mahal is one of the most renowned historical monuments in the world — a magnificent white marble mausoleum built by Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal. Admired across centuries for its stunning design and perfect symmetry, it stands as humanity's most eloquent expression of devotion.</p>
+      <p>Located in Agra, Uttar Pradesh, India, on the banks of the Yamuna River, construction began in 1632 and was completed in 1653. More than twenty thousand artisans, craftsmen, and workers contributed to this extraordinary masterpiece — a labour of love that took over two decades to realize.</p>
+      <p>Recognized as a UNESCO World Heritage Site and celebrated as one of the Seven Wonders of the World, the Taj Mahal is not merely a monument. It is an idea, a poem rendered in marble, standing quietly against the Indian sky for nearly four centuries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE BAND ═══ -->
+<div class="quote-band">
+  <div class="quote-inner reveal">
+    <p class="quote-text">
+      "Not a piece of architecture, as other buildings are,<br>
+      but the proud passions of an emperor's love wrought in living stones."
+    </p>
+    <p class="quote-attr">— Rabindranath Tagore</p>
+  </div>
+</div>
+
+<!-- ═══ TIME OF DAY ═══ -->
+<section>
+  <div class="reveal">
+    <p class="section-label">Light & Marble</p>
+    <h2 class="section-title">A Monument That Changes with the Sky</h2>
+  </div>
+  <div class="time-grid">
+    <div class="time-card dawn reveal reveal-delay-1">
+      <span class="time-icon">🌅</span>
+      <p class="time-period">Dawn</p>
+      <p class="time-color">Blush Pink</p>
+      <p class="time-desc">The marble blushes a soft rose as the first light touches its surface, creating an almost dreamlike glow.</p>
+    </div>
+    <div class="time-card noon reveal reveal-delay-2">
+      <span class="time-icon">☀️</span>
+      <p class="time-period">Midday</p>
+      <p class="time-color">Brilliant White</p>
+      <p class="time-desc">Under the full sun, the white marble radiates with an almost blinding luminosity and pristine clarity.</p>
+    </div>
+    <div class="time-card dusk reveal reveal-delay-3">
+      <span class="time-icon">🌇</span>
+      <p class="time-period">Dusk</p>
+      <p class="time-color">Amber & Saffron</p>
+      <p class="time-desc">At sunset, the dome and minarets are drenched in warm amber, casting long golden shadows across the gardens.</p>
+    </div>
+    <div class="time-card night reveal reveal-delay-4">
+      <span class="time-icon">🌕</span>
+      <p class="time-period">Moonlight</p>
+      <p class="time-color">Molten Gold</p>
+      <p class="time-desc">On full moon nights, the Taj shimmers with a mysterious golden luminescence unlike any other sight on earth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FACTS ═══ -->
+<div class="facts-section">
+  <div class="facts-inner">
+    <div class="reveal">
+      <p class="section-label">The Figures</p>
+      <h2 class="section-title">Remarkable Facts</h2>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-item reveal reveal-delay-1">
+        <div class="fact-num">22</div>
+        <div class="fact-body">
+          <strong>Years to Build</strong>
+          <p>Construction spanned from 1632 to 1653 — more than two decades of continuous labour and extraordinary craftsmanship.</p>
+        </div>
+      </div>
+      <div class="fact-item reveal reveal-delay-2">
+        <div class="fact-num">20k</div>
+        <div class="fact-body">
+          <strong>Artisans & Workers</strong>
+          <p>Over twenty thousand skilled workers — including calligraphers, sculptors, and architects — were summoned from across the Mughal empire and beyond.</p>
+        </div>
+      </div>
+      <div class="fact-item reveal reveal-delay-3">
+        <div class="fact-num">28</div>
+        <div class="fact-body">
+          <strong>Types of Gemstones</strong>
+          <p>Twenty-eight varieties of precious and semi-precious stones were used in the delicate pietra dura inlay work adorning the white marble.</p>
+        </div>
+      </div>
+      <div class="fact-item reveal reveal-delay-4">
+        <div class="fact-num">73m</div>
+        <div class="fact-body">
+          <strong>Height of the Dome</strong>
+          <p>The central dome rises 73 metres above the platform — taller than a 22-storey building — and is crowned by an ornate gilded finial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SYMBOL ═══ -->
+<section class="symbol-section">
+  <div class="symbol-inner reveal">
+    <span class="heart-decor">♡</span>
+    <h2 class="symbol-title">A Symbol of Eternal Love</h2>
+    <p class="symbol-text">
+      Shah Jahan was grief-stricken when Mumtaz Mahal passed in 1631. He devoted the remainder of his reign to constructing a monument worthy of her memory — a place where time itself would pause in reverence. The Taj Mahal is not merely a tomb. It is a declaration, whispered in marble, that love does not end.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">TAJ MAHAL</div>
+  <div class="footer-line"></div>
+  <p class="footer-text">Agra, Uttar Pradesh, India · Built 1632 – 1653</p>
+</footer>
+
+<script>
+  // ── GENERATE STARS ──
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left: ${Math.random()*100}%;
+      top:  ${Math.random()*100}%;
+      --d: ${2 + Math.random()*4}s;
+      animation-delay: ${Math.random()*4}s;
+      width: ${Math.random() < 0.3 ? 3 : 2}px;
+      height: ${Math.random() < 0.3 ? 3 : 2}px;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
